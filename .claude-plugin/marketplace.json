@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "build-with-adil",
+  "version": "1.0.0",
+  "description": "Build with Adil Skills — Student-first local coding & mentorship skill pack for versioned app guidebooks.",
+  "owner": {
+    "name": "Adil",
+    "url": "https://github.com/itsadilkp-pixel"
+  },
+  "plugins": [
+    {
+      "name": "build-with-adil",
+      "description": "Build with Adil Skills — Student-first local coding & mentorship skill pack for versioned app guidebooks.",
+      "version": "1.0.0",
+      "source": "./"
+    }
+  ]
+}

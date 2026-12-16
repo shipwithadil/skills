@@ -1,0 +1,7 @@
+interface:
+  display_name: "Ask Adil"
+  short_description: "Route students across the 9 classroom skills and guide chat hygiene decisions"
+  default_prompt: "Run /ask-adil to see which command or chat action comes next."
+
+policy:
+  allow_implicit_invocation: false

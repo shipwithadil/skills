@@ -1,0 +1,7 @@
+interface:
+  display_name: "Code Walkthrough"
+  short_description: "Read-only line-by-line code tour with callers/callees diagram and open-ended recall questions"
+  default_prompt: "Run /code-walkthrough on a file or folder for a read-only study walkthrough."
+
+policy:
+  allow_implicit_invocation: false

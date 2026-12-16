@@ -1,0 +1,7 @@
+interface:
+  display_name: "Map Version"
+  short_description: "Brief Version N architecture, generate planned diagrams, and publish atomic tickets"
+  default_prompt: "Run /map-version to map out the next version guidebook and create dependency-ordered tickets."
+
+policy:
+  allow_implicit_invocation: false

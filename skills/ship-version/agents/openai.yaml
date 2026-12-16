@@ -1,0 +1,7 @@
+interface:
+  display_name: "Ship Version"
+  short_description: "Audit, generate shipped architecture maps, snapshot disk state, and tag a completed version"
+  default_prompt: "Run /ship-version to audit, map, snapshot, and ship the completed version."
+
+policy:
+  allow_implicit_invocation: false

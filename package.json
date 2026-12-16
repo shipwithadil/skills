@@ -1,0 +1,25 @@
+{
+  "name": "build-with-adil",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Build with Adil Skills — Student-first local coding & mentorship skill pack for versioned app guidebooks.",
+  "author": {
+    "name": "Adil",
+    "url": "https://github.com/itsadilkp-pixel"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/itsadilkp-pixel/build-with-adil.git"
+  },
+  "homepage": "https://github.com/itsadilkp-pixel/build-with-adil#readme",
+  "scripts": {
+    "check-frontmatter": "node scripts/check-frontmatter.mjs",
+    "sync-plugin-version": "node scripts/sync-plugin-version.mjs",
+    "check-plugin-version": "node scripts/sync-plugin-version.mjs --check",
+    "validate": "npm run check-frontmatter && npm run check-plugin-version"
+  },
+  "devDependencies": {
+    "yaml": "^2.7.0"
+  }
+}

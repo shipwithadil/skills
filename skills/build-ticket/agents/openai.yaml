@@ -1,0 +1,7 @@
+interface:
+  display_name: "Build Ticket"
+  short_description: "Build one ticket with visual gate, Context7 docs check, 3-stage mentoring, and mastery check"
+  default_prompt: "Run /build-ticket to implement the next unblocked ticket step by step."
+
+policy:
+  allow_implicit_invocation: false

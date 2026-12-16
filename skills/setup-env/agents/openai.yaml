@@ -1,0 +1,4 @@
+interface:
+  display_name: "Setup Env"
+  short_description: "Generate a local bash wizard for .env.local keys, OAuth credentials, and CI secrets"
+  default_prompt: "Scan required env keys and generate scripts/setup-env.sh so I can enter secrets safely in my terminal."

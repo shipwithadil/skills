@@ -1,0 +1,7 @@
+interface:
+  display_name: "Init Guidebook"
+  short_description: "Bootstrap classroom tracking, mentor protocol, docs/context, and AGENTS.md"
+  default_prompt: "Run /init-guidebook to initialize V0 tracking, context files, and AGENTS.md."
+
+policy:
+  allow_implicit_invocation: false

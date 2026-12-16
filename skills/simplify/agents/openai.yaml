@@ -1,0 +1,7 @@
+interface:
+  display_name: "Simplify"
+  short_description: "Re-explain the last message in plain Simplified Technical English with one everyday analogy"
+  default_prompt: "Run /simplify to rewrite the previous explanation in plain English."
+
+policy:
+  allow_implicit_invocation: false

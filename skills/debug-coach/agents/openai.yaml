@@ -1,0 +1,7 @@
+interface:
+  display_name: "Debug Coach"
+  short_description: "Reproduce errors live, explain root causes plainly, apply surgical fixes, and enforce 2-strike triage"
+  default_prompt: "Run /debug-coach to diagnose and fix this error step by step."
+
+policy:
+  allow_implicit_invocation: false
