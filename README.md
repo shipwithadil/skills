@@ -15,19 +15,21 @@ Designed around four core pillars:
 ### Full Pack (Recommended)
 
 ```bash
-npx skills@latest add itsadilkp-pixel/build-with-adil --all
+npx skills@latest add shipwithadil/skills --all
 ```
+
+*(Short alias: `npx skills a shipwithadil/skills --all`)*
 
 ### Single Skill
 
 ```bash
-npx skills@latest add itsadilkp-pixel/build-with-adil --skill=init-guidebook
+npx skills@latest add shipwithadil/skills --skill=init-guidebook
 ```
 
 ### Pin a Cohort Release
 
 ```bash
-npx skills@latest add itsadilkp-pixel/build-with-adil@v1.0.0 --all
+npx skills@latest add shipwithadil/skills@v1.0.1 --all
 ```
 
 ### Update Later
@@ -36,7 +38,7 @@ npx skills@latest add itsadilkp-pixel/build-with-adil@v1.0.0 --all
 npx skills@latest update
 ```
 
-*(Re-run `npx skills@latest add itsadilkp-pixel/build-with-adil --all` whenever new skills are added to the pack.)*
+*(Re-run `npx skills@latest add shipwithadil/skills --all` whenever new skills are added to the pack.)*
 
 > **Pick One Route:** Install via **either** `npx skills` **or** a managed plugin—never both at the same time—to avoid duplicate slash commands.
 
@@ -95,7 +97,7 @@ npx skills@latest update
   ```
 - **Tag a release:**
   ```bash
-  git tag v1.0.0
-  git push origin v1.0.0
+  git tag v1.0.1
+  git push origin v1.0.1
   ```
 - **Maintainer-only skills:** [`maintainer/pack-retro/SKILL.md`](maintainer/pack-retro/SKILL.md) is intentionally excluded from `.claude-plugin/plugin.json` and student `npx skills` installs.

@@ -1,12 +1,12 @@
 {
   "name": "build-with-adil",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Build with Adil Skills — Student-first local coding & mentorship skill pack for versioned app guidebooks.",
   "author": {
     "name": "Adil",
-    "url": "https://github.com/itsadilkp-pixel"
+    "url": "https://github.com/shipwithadil"
   },
-  "repository": "https://github.com/itsadilkp-pixel/build-with-adil",
+  "repository": "https://github.com/shipwithadil/skills",
   "skills": [
     "./skills/init-guidebook",
     "./skills/map-version",

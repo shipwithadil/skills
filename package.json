@@ -1,18 +1,18 @@
 {
   "name": "build-with-adil",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Build with Adil Skills — Student-first local coding & mentorship skill pack for versioned app guidebooks.",
   "author": {
     "name": "Adil",
-    "url": "https://github.com/itsadilkp-pixel"
+    "url": "https://github.com/shipwithadil"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/itsadilkp-pixel/build-with-adil.git"
+    "url": "https://github.com/shipwithadil/skills.git"
   },
-  "homepage": "https://github.com/itsadilkp-pixel/build-with-adil#readme",
+  "homepage": "https://github.com/shipwithadil/skills#readme",
   "scripts": {
     "check-frontmatter": "node scripts/check-frontmatter.mjs",
     "sync-plugin-version": "node scripts/sync-plugin-version.mjs",
