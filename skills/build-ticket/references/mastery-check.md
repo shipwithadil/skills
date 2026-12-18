@@ -1,17 +1,17 @@
 # Ticket-Scoped Mastery Check
 
-Follow the Yes/No Self-Assessment Gate, 3 recovery pathways, and `docs/context/learning-log.md` table schema in `docs/agents/mentor-protocol.md` (single source of truth). Use this reference to craft **2–3 code-grounded questions** when the student answers `Yes`.
+Follow the Active-Recall Mastery Check, 3 recovery pathways, and `docs/context/learning-log.md` table schema in `docs/agents/mentor-protocol.md` (single source of truth). Skip passive Yes/No prompts—use this reference to craft **1–2 concise, open-ended active-recall questions** anchored to this ticket's edits.
 
-## Question Stems (Pick 2–3 Anchored to This Ticket's Edits)
+## Question Stems (Pick 1–2 Anchored to This Ticket's Edits)
 
-Reference exact file paths, function names, and conditions changed in Stage 2:
+Reference exact file paths, function names, and conditions changed in Stage 2, asking the student to explain *in their own words*:
 
-1. **Why (Design Choice):**
-   - *"In `<file>`, why did we validate/check `<condition>` inside `<function>` instead of letting `<downstream step>` run directly?"*
+1. **Why (Design Choice / Removal Impact):**
+   - *"In `<file>`, why does `<function>` check `<condition>` (or what would break if we removed it)?"*
 2. **Trace (Data Flow):**
-   - *"If a user sends `<specific input or edge case>` into `<entry point>`, which files/functions run in order and what comes back?"*
+   - *"If a user sends `<specific input or edge case>` into `<entry point>`, how do `<file A>` and `<file B>` handle it step-by-step?"*
 3. **Transfer (What-If / Next Step):**
-   - *"If we needed to change `<behavior>` or if `<dependency>` returned an error in `<file>`, which line/block would you update and why?"*
+   - *"If `<dependency>` failed or we needed to change `<behavior>` in `<file>`, which piece would you update and why?"*
 
 ## Evaluation & Logging
 

@@ -17,15 +17,17 @@ Turn one version guidebook (`guidebooks/v<N>-<slug>.md`) into a visual architect
 
 **Completion criterion:** `docs/agents/tracker.md` is verified present and all context/guidebook files are loaded from disk.
 
-## Step 2: Enforce Atomicity, Big-Picture Briefing & Planned Visual Map
+## Step 2: Enforce Atomicity, Study Guide Orientation & Planned Visual Map
 
-1. **Enforce 1–3 File Cap:** Before presenting the briefing or finalizing the ticket list, count `CREATE + SURGICAL EDIT` files for every planned ticket (excluding auto-generated lockfiles and CLI-installed shadcn primitives). Automatically split any 4+ file ticket into dependency-ordered 1–3 file tickets.
-2. Deliver a **3–5 sentence plain-English summary** of what Version `N` adds on top of `V1..V{N-1}`.
-3. Present the planned ticket checklist displaying `(X files | Visual Gate: <filename.png or None>)` beside every ticket (including secondary-state assets when applicable) so the student can verify atomicity and visual gates before replying `CREATE TICKETS`.
-4. Load `references/visual-map-template.md` and write the planned map to `docs/maps/v<N>-architecture.md` (marked `Status: Planned`) containing three Mermaid diagrams: System Architecture, Ticket Dependency DAG, and Primary Request Flow.
-5. Explain in plain English why the ticket sequence (`Config/Deps -> Schema/Auth -> Backend -> UI Shell -> Frontend Wiring -> Verification`) prevents broken dependencies.
+1. **Enforce 1–3 File Cap:** Before presenting the orientation or finalizing tickets, count `CREATE + SURGICAL EDIT` files for every planned ticket (excluding auto-generated lockfiles and CLI-installed shadcn primitives). Automatically split any 4+ file ticket into dependency-ordered 1–3 file tickets.
+2. **Planned Visual Map:** Load `references/visual-map-template.md` and write the planned map to `docs/maps/v<N>-architecture.md` (marked `Status: Planned`) containing three Mermaid diagrams: System Architecture, Ticket Dependency DAG, and Primary Request Flow.
+3. **Study Guide Orientation (Plain English, Before `CREATE TICKETS`):**
+   - **What You Will Learn & Master in Version `N`:** List the key architectural and coding concepts the student will learn in this version and *why* they matter in real-world apps.
+   - **How Everything Connects:** Explain in plain English how Version `N` builds on `V0..V{N-1}`, how the new layers talk to each other end-to-end (paired with `docs/maps/v<N>-architecture.md`), and why the build sequence (`Config/Deps -> Schema/Auth -> Backend -> UI Shell -> Frontend Wiring -> Verification`) prevents broken dependencies.
+   - **Ticket-by-Ticket Study Roadmap:** Present the planned ticket checklist displaying `(X files | Visual Gate: <filename.png or None>)` plus a crisp 1-line **What You'll Learn / How It Fits** note for every ticket (including secondary-state assets when applicable) so the student sees the full journey before building.
+   - **Anti-Spoon-Feeding Invitation:** Explicitly remind the student this is an interactive study guide and invite questions about trade-offs or architecture before they reply `CREATE TICKETS`.
 
-**Completion criterion:** All planned tickets are capped at 1–3 files, the briefing checklist with file counts and visual gates is presented, and `docs/maps/v<N>-architecture.md` is saved on disk.
+**Completion criterion:** All planned tickets are capped at 1–3 files, `docs/maps/v<N>-architecture.md` is saved on disk, and the 4-part Study Guide Orientation + roadmap checklist are presented.
 
 ## Step 3: Hard Student Pause Gate
 
@@ -49,6 +51,7 @@ Ask the student if they have any questions about the architecture, diagram, or t
 
 ## Step 5: Fresh-Chat Build Checklist
 
-Print a numbered build checklist of the created tickets in dependency order and instruct the student to open a **fresh chat** for each ticket and run `/build-ticket <first-ticket-target>`.
+1. Print a numbered build checklist of the created tickets in dependency order and instruct the student to open a **fresh chat** for each ticket and run `/build-ticket <first-ticket-target>`.
+2. Whenever GitHub Issues is the active tracker, include a crisp 1-line note explaining that the **Parent Tracking Issue** takes the first issue number (for example, `#1`), which is why the first buildable ticket (`V1-T1`) starts at the next number (for example, `#2`).
 
-**Completion criterion:** Numbered fresh-chat `/build-ticket` checklist is shown to the student.
+**Completion criterion:** Numbered fresh-chat `/build-ticket` checklist (plus the GitHub parent issue-number note when applicable) is shown to the student.

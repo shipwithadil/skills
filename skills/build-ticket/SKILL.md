@@ -23,21 +23,27 @@ Inspect the ticket for `REQUIRED VISUAL ASSET: <filename>.png`. When an asset fi
 
 **Completion criterion:** Ticket either requires no visual asset or its required PNG is verified available.
 
-## Step 3: Stage 1 — Pre-Execution Briefing
+## Step 3: Stage 1 — Pre-Code Deep Understanding Briefing
 
-Follow Stage 1 of `docs/agents/mentor-protocol.md` (2-sentence mission, flow trace, 1–3 file blast radius, 1 analogy).
+Mandatory before writing any code (unless `--fast` is explicitly passed). Teach the student from start to finish in plain English (defining any technical term on first use) using these 4 parts from `docs/agents/mentor-protocol.md`:
 
-- **Default:** Pause for the student's confirmation before editing.
-- **`--fast`:** Print a compact 4-line summary covering those four items and proceed immediately.
+1. **The Big Picture & How It Fits Together:** Explain what this ticket builds, what earlier ticket/layer it plugs into, and what upcoming feature(s) will depend on it.
+2. **Core Concepts You Are Learning Here:** Name 1–3 engineering concepts/patterns in this ticket (e.g., singleton DB caching, server vs. client boundaries, route guards) and briefly explain *why* real production apps use this approach instead of naive alternatives.
+3. **Start-to-Finish Build Plan:** Walk through the exact sequence of files (`CREATE` / `SURGICAL EDIT`, respecting `DO NOT TOUCH`), each file's single responsibility, and how data or user actions will flow across them.
+4. **Pause for Understanding (Anti-Spoon-Feeding Gate):** Ask the student if anything feels unclear or if they want to explore *why* a design choice was made before replying `GO` to begin coding.
 
-**Completion criterion:** Pre-execution briefing is delivered and confirmed (or `--fast` applied).
+- **Default:** Wait for the student's `GO` confirmation before editing.
+- **`--fast`:** Print a compact 4-part summary covering those items and proceed immediately.
 
-## Step 4: Stage 2 — Docs Lookup & Grounded Implementation
+**Completion criterion:** Pre-code deep understanding briefing is delivered and `GO` is confirmed (or `--fast` applied).
+
+## Step 4: Stage 2 — Guided Implementation (Think Out Loud, Don't Dump Silently)
 
 1. Run a Context7 docs lookup (or official documentation fallback if Context7 is unavailable) for the ticket's libraries/SDKs before writing code.
-2. Implement complete, runnable code strictly inside the ticket's `CREATE` and `SURGICAL EDIT` boundaries while respecting `DO NOT TOUCH`, narrating `[step/total] Action -> Impact`. Mask any secrets as `<REDACTED_PLACEHOLDER>`.
+2. Implement complete, runnable code strictly inside the ticket's `CREATE` and `SURGICAL EDIT` boundaries while respecting `DO NOT TOUCH`.
+3. As each file is created or edited, narrate `[step/total] Action -> Impact` with a brief 1–2 sentence plain-English callout connecting the code back to the Stage 1 mental model and flagging any subtle gotcha. Mask any secrets as `<REDACTED_PLACEHOLDER>`.
 
-**Completion criterion:** All planned edits are complete inside ticket boundaries with APIs verified against docs.
+**Completion criterion:** All planned edits are complete inside ticket boundaries with APIs verified against docs and per-file mental-model callouts delivered.
 
 ## Step 5: Automated Verification
 
@@ -46,15 +52,18 @@ Follow Stage 1 of `docs/agents/mentor-protocol.md` (2-sentence mission, flow tra
 
 **Completion criterion:** `lint`, `typecheck`, and any required targeted tests pass without errors.
 
-## Step 6: Stage 3 — Post-Execution Analysis & Manual Demo
+## Step 6: Stage 3 — Post-Code Walkthrough & Hands-On Verification
 
-Deliver Stage 3 of `docs/agents/mentor-protocol.md` (What Just Changed, 5–15 line Key Logic Spotlight, Data-Flow Replay, and numbered Test It Yourself steps matching the ticket's Demo line). Wait for the student to confirm the manual check passes (recommend `/debug-coach` if an error occurs).
+Deliver Stage 3 of `docs/agents/mentor-protocol.md`:
+1. Trace the finished feature end-to-end (step-by-step what happens when the user or server runs it, with What Just Changed and a 5–15 line Key Logic Spotlight).
+2. Provide clear numbered hands-on verification steps matching the ticket's Demo line so the student observes the real behavior themselves. Wait for the student to confirm the manual check passes (recommend `/debug-coach` if an error occurs).
 
-**Completion criterion:** Student confirms their manual "Test It Yourself" check passed.
+**Completion criterion:** End-to-end trace is delivered and the student confirms their hands-on verification passed.
 
-## Step 7: Mastery Check & Closeout
+## Step 7: Active-Recall Mastery Check & Closeout
 
-1. Load `references/mastery-check.md` and execute the ticket-scoped Mastery Check following the Yes/No gate and `docs/context/learning-log.md` format defined in `docs/agents/mentor-protocol.md`.
-2. After student confirmation and Mastery Check completion, append the row to `docs/context/learning-log.md`, update `docs/context/progress-tracker.md`, and explicitly close the ticket per `docs/agents/tracker.md`.
+1. Load `references/mastery-check.md` and ask **1–2 concise, open-ended active-recall questions** (no passive Yes/No prompts), asking the student to explain *in their own words* why a key piece works or what would break if it were removed.
+2. Give warm corrective feedback on any partial gap (or pause with the 3 recovery pathways in `docs/agents/mentor-protocol.md` if the student is stuck).
+3. Log the result (`mastered` or `needs-review`) in `docs/context/learning-log.md`, update `docs/context/progress-tracker.md`, and explicitly close the ticket per `docs/agents/tracker.md`.
 
-**Completion criterion:** `learning-log.md` and `progress-tracker.md` are updated and the ticket is closed in the tracker.
+**Completion criterion:** Active-recall check is completed, `learning-log.md` and `progress-tracker.md` are updated, and the ticket is closed in the tracker.

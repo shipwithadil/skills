@@ -1,6 +1,6 @@
 # Cumulative Mastery Check (Version `<N>`)
 
-Follow the Yes/No Self-Assessment Gate, 3 recovery pathways, and `docs/context/learning-log.md` table schema in `docs/agents/mentor-protocol.md` (single source of truth).
+Follow the Active-Recall Mastery Check, 3 recovery pathways, and `docs/context/learning-log.md` table schema in `docs/agents/mentor-protocol.md` (single source of truth).
 
 ## 1. Resurface `needs-review` Items First
 
