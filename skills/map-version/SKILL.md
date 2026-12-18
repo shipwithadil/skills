@@ -17,13 +17,15 @@ Turn one version guidebook (`guidebooks/v<N>-<slug>.md`) into a visual architect
 
 **Completion criterion:** `docs/agents/tracker.md` is verified present and all context/guidebook files are loaded from disk.
 
-## Step 2: Big-Picture Teaching Briefing & Planned Visual Map
+## Step 2: Enforce Atomicity, Big-Picture Briefing & Planned Visual Map
 
-1. Deliver a **3–5 sentence plain-English summary** of what Version `N` adds on top of `V1..V{N-1}`.
-2. Load `references/visual-map-template.md` and write the planned map to `docs/maps/v<N>-architecture.md` (marked `Status: Planned`) containing three Mermaid diagrams: System Architecture, Ticket Dependency DAG, and Primary Request Flow.
-3. Explain in plain English why the ticket sequence (`Config/Deps -> Schema/Auth -> Backend -> UI Shell -> Frontend Wiring -> Verification`) prevents broken dependencies.
+1. **Enforce 1–3 File Cap:** Before presenting the briefing or finalizing the ticket list, count `CREATE + SURGICAL EDIT` files for every planned ticket (excluding auto-generated lockfiles and CLI-installed shadcn primitives). Automatically split any 4+ file ticket into dependency-ordered 1–3 file tickets.
+2. Deliver a **3–5 sentence plain-English summary** of what Version `N` adds on top of `V1..V{N-1}`.
+3. Present the planned ticket checklist displaying `(X files | Visual Gate: <filename.png or None>)` beside every ticket (including secondary-state assets when applicable) so the student can verify atomicity and visual gates before replying `CREATE TICKETS`.
+4. Load `references/visual-map-template.md` and write the planned map to `docs/maps/v<N>-architecture.md` (marked `Status: Planned`) containing three Mermaid diagrams: System Architecture, Ticket Dependency DAG, and Primary Request Flow.
+5. Explain in plain English why the ticket sequence (`Config/Deps -> Schema/Auth -> Backend -> UI Shell -> Frontend Wiring -> Verification`) prevents broken dependencies.
 
-**Completion criterion:** Briefing is presented to the student and `docs/maps/v<N>-architecture.md` is saved on disk.
+**Completion criterion:** All planned tickets are capped at 1–3 files, the briefing checklist with file counts and visual gates is presented, and `docs/maps/v<N>-architecture.md` is saved on disk.
 
 ## Step 3: Hard Student Pause Gate
 
@@ -34,14 +36,16 @@ Ask the student if they have any questions about the architecture, diagram, or t
 ## Step 4: Publish Atomic Tickets (Blockers First)
 
 1. Follow `docs/agents/tracker.md` to create the Version `N` parent item and every atomic ticket in strict topological order (blocking tickets created first).
+   - **Temp File Hygiene:** If temporary Markdown files (`v*-parent.md`, `v*-t*.md`) are created to pass `--body-file` to `gh issue create`, delete them immediately after the GitHub issues are created (or write them inside a gitignored temp folder) so the repository stays clean.
 2. Stamp every ticket with:
-   - `REQUIRED VISUAL ASSET: <filename>.png` (or `None` for non-UI tickets)
-   - `CREATE`, `SURGICAL EDIT`, and `DO NOT TOUCH` file boundaries
+   - `REQUIRED VISUAL ASSET: <filename>.png` copied verbatim into each UI ticket body (including secondary-state assets such as signed-in navbar dropdowns when applicable), or `None` for non-UI tickets
+   - `CREATE`, `SURGICAL EDIT`, and `DO NOT TOUCH` file boundaries (strictly 1–3 `CREATE + SURGICAL EDIT` files, excluding auto-generated lockfiles and CLI-installed shadcn primitives)
+   - Explicitly stated disk-verified UI primitive pattern from `docs/context/architecture.md` (for UI tickets)
    - Context7 MCP targets
    - `What You Will See When Done (Demo)` — one student-observable check
 3. Update `docs/context/progress-tracker.md` with the Version `N` ticket roster.
 
-**Completion criterion:** Parent item and all atomic tickets are persisted in the tracker with dependencies, file boundaries, visual asset tags, and demo lines.
+**Completion criterion:** Parent item and all atomic tickets are persisted in the tracker with dependencies, 1–3 file boundaries, verbatim visual asset tags, UI primitive patterns, demo lines, and zero leftover temporary `--body-file` artifacts.
 
 ## Step 5: Fresh-Chat Build Checklist
 
