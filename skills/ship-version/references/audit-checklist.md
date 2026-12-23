@@ -8,7 +8,7 @@ Run this audit across two separate, unmerged axes against the Version `N` diff b
 
 - **AGENTS.md Invariants:** File boundaries respected, zero destructive Git/DB commands, zero leftover `[DEBUG-xxxx]` probes.
 - **Auth & Ownership Checks:** Every protected route, server action, or mutation verifies session identity and resource ownership (no IDOR or unauthenticated writes).
-- **Zero Leaked Secrets:** Scan modified files and configs for raw API keys, tokens, or `.env` values; mask any documented example placeholders as `<REDACTED_PLACEHOLDER>`.
+- **Zero Leaked Secrets (Zero Secret Access):** Do **not** read `.env.local` or load live credential values into context. Instead, confirm `.env.local` / `.env*` (except `.env.example`) do **not** appear in `git status` or `git diff --name-only`, verify `git check-ignore -v .env.local` matches `.gitignore`, confirm `.env.example` contains placeholder values only, and ask the student to verify no real API keys or tokens were hardcoded (advise rotating immediately if a leak is suspected).
 - **Visual Lock Fidelity:** UI matches `docs/designs/*.png` references and `docs/context/ui-context.md` tokens, including loading, empty, and error states.
 
 ---

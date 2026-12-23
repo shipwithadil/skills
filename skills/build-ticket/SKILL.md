@@ -14,9 +14,9 @@ Implement exactly one ticket in a fresh chat using the shared tracker and mentor
 1. Verify `docs/agents/tracker.md` exists on disk. If missing, stop and tell the student to run `/init-guidebook` first.
 2. Read `docs/agents/tracker.md` and `docs/agents/mentor-protocol.md`.
 3. Fetch the exact target ticket using `docs/agents/tracker.md`, state its exact ticket ID and title (stop and ask if ambiguous), and verify every blocking ticket is closed/`done` before coding.
-4. **Env Pre-Flight Check:** If the ticket depends on runtime or build environment variables listed in `.env.example`, verify `.env.local` exists and each required key is non-empty — printing **only** `KEY: SET (len N)` or `KEY: MISSING`, **never** secret values — *before* coding or building. If any required key or `.env.local` is missing, pause cleanly and guide the student through `/setup-env` first (never ask them to paste secrets into chat).
+4. **Env Pre-Flight Check (Zero Secret Access):** Never read, open, or inspect `.env.local` (or print key lengths from it). If the ticket depends on runtime or build environment variables listed in `.env.example` (non-secret placeholders only), list those key names and ask the **student** to confirm they have populated them in `.env.local` locally. If any key is missing or `.env.local` is not created yet, pause cleanly and guide the student through `/setup-env` first (never ask them to paste secrets into chat).
 
-**Completion criterion:** Exact ticket ID/title is confirmed, zero open blockers remain, and any required `.env.local` keys are verified `SET` (zero values printed).
+**Completion criterion:** Exact ticket ID/title is confirmed, zero open blockers remain, and the student confirms any required `.env.example` keys are set in `.env.local` (never read by the agent).
 
 ## Step 2: Visual Gate
 

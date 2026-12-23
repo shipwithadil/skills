@@ -11,8 +11,8 @@ Initialize a student repository once in Version 0 so every subsequent version (`
 ## Step 1: Pre-Flight & Disk Inspection
 
 1. Run non-destructive checks for local tools: `node -v`, `git --version`, `git remote -v`, `gh --version`, and `gh auth status`.
-2. Inspect files on disk: `package.json`, framework configs (`tsconfig.json`, `next.config.*`, `vite.config.*`, etc.), `.gitignore`, `.env.example`, `guidebooks/v0-foundation.md`, and any existing `AGENTS.md`, `CLAUDE.md`, or `docs/` files.
-3. Mask any discovered secret values as `<REDACTED_PLACEHOLDER>` and treat missing files as absent rather than guessing stack details.
+2. Inspect **only non-secret** files on disk: `package.json`, framework configs (`tsconfig.json`, `next.config.*`, `vite.config.*`, etc.), `.gitignore`, `.env.example` (placeholder keys only), `guidebooks/v0-foundation.md`, and any existing `AGENTS.md`, `CLAUDE.md`, or `docs/` files.
+3. Never read `.env.local`, `.env`, or any file containing live credentials. Use `<YOUR_...>` placeholders whenever referencing config keys, and treat missing files as absent rather than guessing stack details.
 
 **Completion criterion:** Tool availability, git/GitHub remote status, and disk-verified stack facts are gathered with zero assumed packages or scripts.
 
@@ -21,9 +21,9 @@ Initialize a student repository once in Version 0 so every subsequent version (`
 Present the two supported trackers and recommend one based on Step 1:
 
 - **If `gh auth status` succeeds and a GitHub `origin` remote exists:** Recommend **GitHub Issues** (`references/tracker-github.md`), with **Local Markdown** (`references/tracker-local.md`) as the offline alternative.
-- **Otherwise:** Recommend **Local Markdown** (`docs/tickets/`), and show the 2-command GitHub setup option (`gh auth login` then `gh repo create <github-owner>/<repo-name> --private --source=. --push`) in case the student prefers GitHub Issues.
+- **Otherwise:** Recommend **Local Markdown** (`docs/tickets/`), and show the 2-command GitHub setup option (`gh auth login` then `gh repo create <github-owner>/<repo-name> --private --source=. --push`) for the student to run only if they explicitly choose GitHub Issues.
 
-Wait for the student to confirm their tracker choice before creating tracker files.
+Wait for the student to confirm their tracker choice (and confirm explicitly before running any state-changing `git` or `gh` commands) before creating tracker files or remote resources.
 
 **Completion criterion:** Student explicitly selects either GitHub Issues or Local Markdown tracking.
 
@@ -50,7 +50,7 @@ Create or update all six files under `docs/context/` using only verified facts f
 
 ## Step 5: Write Canonical `AGENTS.md` & Conditionally Link `CLAUDE.md`
 
-1. Write a concise canonical `AGENTS.md` (~60–90 lines) at repository root containing:
+1. Confirm with the student, then write a concise canonical `AGENTS.md` (~60–90 lines) at repository root containing:
    - Pointer index to `docs/context/*`, `docs/agents/tracker.md`, and `docs/agents/mentor-protocol.md`.
    - **Visual Gate:** Stop before coding UI when a ticket specifies `REQUIRED VISUAL ASSET: <filename>.png` and the PNG is missing from `docs/designs/` or chat attachments.
    - **Context7 Docs Check:** Verify unfamiliar third-party APIs against Context7 docs before writing implementation code.
@@ -65,7 +65,7 @@ Create or update all six files under `docs/context/` using only verified facts f
 
 1. Print a short orientation table explaining `.gitignore`, `.env.example`, `AGENTS.md`, `docs/context/`, and `docs/agents/`.
 2. Direct the student to the exact next step:
-   - If `.env.example` exists without a configured `.env.local`, recommend running `/setup-env` next.
+   - If `.env.example` exists and the student has not configured `.env.local` yet, recommend running `/setup-env` next (do not read `.env.local` yourself).
    - Otherwise tell the student to run `/map-version` when ready to plan Version 1 (`V1`).
 
 **Completion criterion:** Orientation table and concrete next-command handoff are presented to the student.

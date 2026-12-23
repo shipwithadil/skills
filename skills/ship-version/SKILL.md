@@ -19,7 +19,7 @@ Verify, document, and safely close out a completed version (`V<N>`) after every 
 ## Step 2: Single-Pass Two-Axis Audit & Automated Checks
 
 1. Load `references/audit-checklist.md` and audit the Version `N` diff across two separate, unmerged axes:
-   - **Axis 1 (Standards, Security & Visual Lock):** `AGENTS.md` invariants, auth/ownership guards, zero leaked secrets (`<REDACTED_PLACEHOLDER>`), and UI fidelity.
+   - **Axis 1 (Standards, Security & Visual Lock):** `AGENTS.md` invariants, auth/ownership guards, `.env.local` gitignored (`git check-ignore -v .env.local`) and absent from `git status` / `git diff --name-only` (never read `.env.local` or live secrets into context), and UI fidelity.
    - **Axis 2 (Spec & Cumulative Regression):** `guidebooks/v<N>-*.md` requirements plus a 3–5 item cumulative manual regression checklist (`V1..V{N}`).
 2. Run `lint`, `typecheck`, and `build` from `package.json` (all must exit `0`).
 3. Enforce the **Loop Cap**: perform at most **1 audit pass + 1 targeted fix pass**, then re-run checks after fixes.
@@ -51,15 +51,15 @@ Inspect actual files, routes, schema, and completed tickets on disk:
 
 ## Step 6: Git Commit, Tag & Optional PR
 
-1. Close the parent Version `N` issue/index per `docs/agents/tracker.md` (regenerating `docs/state/v<N>-reality.md` if a local tracker file changed).
-2. Show the clean list of Version `N` files to be staged and ask for **one** confirmation (`Reply COMMIT & TAG`). Never ask the student to confirm tagging (`v<N>-stable`) separately before their Version `N` changes are committed, and do **not** make beginners manually copy-paste long multi-line `git add` commands. Include this 1-sentence plain-English explanation:
+1. Show the clean list of Version `N` files to be staged (plus the parent Version `N` tracker item to close) and ask for **one** explicit confirmation (`Reply COMMIT & TAG`). Never ask the student to confirm tagging (`v<N>-stable`) separately before their Version `N` changes are committed, and do **not** make beginners manually copy-paste long multi-line `git add` commands. Include this 1-sentence plain-English explanation:
    - *A Git tag (`v<N>-stable`) is a permanent save-point bookmark for this working version so you can always return to it later.*
-3. After the student replies `COMMIT & TAG`, run the non-destructive sequence directly:
+2. After the student replies `COMMIT & TAG`, run the non-destructive sequence directly:
+   - Close the parent Version `N` issue/index per `docs/agents/tracker.md` (regenerating `docs/state/v<N>-reality.md` if a local tracker file changed).
    - Execute `git add` (scoped to the shown Version `N` files) and `git commit -m "chore(release): ship v<N>"`.
    - Verify the new commit exists (`git log -1 --oneline`) **before** tagging.
    - Create `git tag v<N>-stable` on that commit.
    - Push the current branch and the `v<N>-stable` tag if a Git remote exists.
    - Never run destructive Git commands (`push --force`, `reset --hard`, `clean -fd`, `branch -D`).
-4. Emit a PR body formatted via `references/pr-template.md`, clearly labeled **"Optional — skip if you work solo directly on main/master."**
+3. Emit a PR body formatted via `references/pr-template.md`, clearly labeled **"Optional — skip if you work solo directly on main/master."**
 
 **Completion criterion:** Parent tracker item is closed, the clean staged file list is confirmed once (`COMMIT & TAG`), the Version `N` commit is verified before `v<N>-stable` is tagged (and pushed with the branch if a remote exists), no destructive Git commands are run, and any PR body is labeled optional.
