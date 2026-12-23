@@ -14,8 +14,9 @@ Implement exactly one ticket in a fresh chat using the shared tracker and mentor
 1. Verify `docs/agents/tracker.md` exists on disk. If missing, stop and tell the student to run `/init-guidebook` first.
 2. Read `docs/agents/tracker.md` and `docs/agents/mentor-protocol.md`.
 3. Fetch the exact target ticket using `docs/agents/tracker.md`, state its exact ticket ID and title (stop and ask if ambiguous), and verify every blocking ticket is closed/`done` before coding.
+4. **Env Pre-Flight Check:** If the ticket depends on runtime or build environment variables listed in `.env.example`, verify `.env.local` exists and each required key is non-empty — printing **only** `KEY: SET (len N)` or `KEY: MISSING`, **never** secret values — *before* coding or building. If any required key or `.env.local` is missing, pause cleanly and guide the student through `/setup-env` first (never ask them to paste secrets into chat).
 
-**Completion criterion:** Exact ticket ID/title is confirmed and zero open blockers remain.
+**Completion criterion:** Exact ticket ID/title is confirmed, zero open blockers remain, and any required `.env.local` keys are verified `SET` (zero values printed).
 
 ## Step 2: Visual Gate
 
@@ -56,14 +57,17 @@ Mandatory before writing any code (unless `--fast` is explicitly passed). Teach 
 
 Deliver Stage 3 of `docs/agents/mentor-protocol.md`:
 1. Trace the finished feature end-to-end (step-by-step what happens when the user or server runs it, with What Just Changed and a 5–15 line Key Logic Spotlight).
-2. Provide clear numbered hands-on verification steps matching the ticket's Demo line so the student observes the real behavior themselves. Wait for the student to confirm the manual check passes (recommend `/debug-coach` if an error occurs).
+2. Provide clear numbered hands-on verification steps matching the ticket's Demo line so the student observes the real behavior themselves. Put terminal commands on **separate lines** (never chain with `&&` or `;` in PowerShell so failures never scroll off-screen). Wait for the student to confirm the manual check passes (recommend `/debug-coach` if an error occurs).
 
 **Completion criterion:** End-to-end trace is delivered and the student confirms their hands-on verification passed.
 
 ## Step 7: Active-Recall Mastery Check & Closeout
 
-1. Load `references/mastery-check.md` and ask **1–2 concise, open-ended active-recall questions** (no passive Yes/No prompts), asking the student to explain *in their own words* why a key piece works or what would break if it were removed.
+1. Load `references/mastery-check.md` and ask **1–2 concise, open-ended active-recall questions** (no passive Yes/No prompts), asking the student to explain *in their own words* why a key piece works or what would break if it were removed. Immediately after the questions, **always** print this loud footer so the student never closes the chat early:
+   > ⏳ **STATUS: Ticket `#<id>` is STILL OPEN** — reply with your answers to finish closeout.
 2. Give warm corrective feedback on any partial gap (or pause with the 3 recovery pathways in `docs/agents/mentor-protocol.md` if the student is stuck).
 3. Log the result (`mastered` or `needs-review`) in `docs/context/learning-log.md`, update `docs/context/progress-tracker.md`, and explicitly close the ticket per `docs/agents/tracker.md`.
+4. **Only after** the GitHub/tracker closeout succeeds, print this exact closing banner:
+   > ✅ **TICKET `#<id>` CLOSED — Open a FRESH chat and run `/build-ticket <next>`**
 
-**Completion criterion:** Active-recall check is completed, `learning-log.md` and `progress-tracker.md` are updated, and the ticket is closed in the tracker.
+**Completion criterion:** Active-recall check is completed (with the loud `STILL OPEN` footer shown while waiting), `learning-log.md` and `progress-tracker.md` are updated, the ticket is closed in the tracker, and the `TICKET #<id> CLOSED` banner is printed.
