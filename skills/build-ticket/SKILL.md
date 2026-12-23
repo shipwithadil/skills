@@ -64,7 +64,7 @@ Deliver Stage 3 of `docs/agents/mentor-protocol.md`:
 ## Step 7: Active-Recall Mastery Check & Closeout
 
 1. Load `references/mastery-check.md` and ask **1–2 concise, open-ended active-recall questions** (no passive Yes/No prompts), asking the student to explain *in their own words* why a key piece works or what would break if it were removed. Immediately after the questions, **always** print this loud footer so the student never closes the chat early:
-   > ⏳ **STATUS: Ticket `#<id>` is STILL OPEN** — reply with your answers to finish closeout.
+   > ⏳ **STATUS: Ticket #<id> is STILL OPEN** — reply with your answers to finish closeout (or reply `REVIEW LATER` to log as `needs-review` for `/ship-version` and close now).
 2. Give warm corrective feedback on any partial gap (or pause with the 3 recovery pathways in `docs/agents/mentor-protocol.md` if the student is stuck).
 3. Log the result (`mastered` or `needs-review`) in `docs/context/learning-log.md`, update `docs/context/progress-tracker.md`, and explicitly close the ticket per `docs/agents/tracker.md`.
 4. **Only after** the GitHub/tracker closeout succeeds, print this exact closing banner:

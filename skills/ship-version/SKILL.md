@@ -49,9 +49,17 @@ Inspect actual files, routes, schema, and completed tickets on disk:
 
 **Completion criterion:** All `docs/context/*` files are synced and `docs/state/v<N>-reality.md` is the final file written.
 
-## Step 6: Non-Destructive Git Close-Out & Tag
+## Step 6: Git Commit, Tag & Optional PR
 
-1. Guide the student through non-destructive staging and committing (`git add` / `git commit`), and emit an optional PR body formatted via `references/pr-template.md`.
-2. Close the parent Version `N` issue/index per `docs/agents/tracker.md`, and create `git tag v<N>-stable` only after explicit student confirmation.
+1. Close the parent Version `N` issue/index per `docs/agents/tracker.md` (regenerating `docs/state/v<N>-reality.md` if a local tracker file changed).
+2. Show the clean list of Version `N` files to be staged and ask for **one** confirmation (`Reply COMMIT & TAG`). Never ask the student to confirm tagging (`v<N>-stable`) separately before their Version `N` changes are committed, and do **not** make beginners manually copy-paste long multi-line `git add` commands. Include this 1-sentence plain-English explanation:
+   - *A Git tag (`v<N>-stable`) is a permanent save-point bookmark for this working version so you can always return to it later.*
+3. After the student replies `COMMIT & TAG`, run the non-destructive sequence directly:
+   - Execute `git add` (scoped to the shown Version `N` files) and `git commit -m "chore(release): ship v<N>"`.
+   - Verify the new commit exists (`git log -1 --oneline`) **before** tagging.
+   - Create `git tag v<N>-stable` on that commit.
+   - Push the current branch and the `v<N>-stable` tag if a Git remote exists.
+   - Never run destructive Git commands (`push --force`, `reset --hard`, `clean -fd`, `branch -D`).
+4. Emit a PR body formatted via `references/pr-template.md`, clearly labeled **"Optional — skip if you work solo directly on main/master."**
 
-**Completion criterion:** Changes are committed cleanly, parent tracker item is closed, and `v<N>-stable` is tagged when confirmed.
+**Completion criterion:** Parent tracker item is closed, the clean staged file list is confirmed once (`COMMIT & TAG`), the Version `N` commit is verified before `v<N>-stable` is tagged (and pushed with the branch if a remote exists), no destructive Git commands are run, and any PR body is labeled optional.
