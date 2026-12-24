@@ -1,7 +1,7 @@
 ---
 name: ship-version
 description: "Audit, map, verify, snapshot, and safely tag a completed version before merging or shipping."
-argument-hint: "<version-number>"
+argument-hint: "<version-number> [--no-quiz]"
 disable-model-invocation: true
 ---
 
@@ -37,9 +37,10 @@ Inspect actual files, routes, schema, and completed tickets on disk:
 ## Step 4: Study Recap & Cumulative Mastery Check
 
 1. Print a crisp **"What You Built & Learned in Version `N`"** recap.
-2. Read `docs/context/learning-log.md` to resurface any Version `N` rows marked `needs-review`, then run 3–4 cumulative code-grounded checks using `references/mastery-check.md` and `docs/agents/mentor-protocol.md`.
+2. **Default (cumulative mastery check ON):** Read `docs/context/learning-log.md` to resurface any Version `N` rows marked `needs-review`, then run 3–4 cumulative code-grounded checks using `references/mastery-check.md` and `docs/agents/mentor-protocol.md`.
+   - **`--no-quiz` override (explicit author/speed-test flag only):** If `--no-quiz` was explicitly passed, skip asking Mastery Check questions, log `needs-review` with note `skipped (--no-quiz)` in `docs/context/learning-log.md`, and proceed directly to Step 5 without pausing for a reply. (Never skip by default.)
 
-**Completion criterion:** Study recap is delivered and cumulative Mastery Check + `needs-review` follow-ups are completed.
+**Completion criterion:** Study recap is delivered and cumulative Mastery Check + `needs-review` follow-ups are completed (or explicitly bypassed via `--no-quiz` and logged as `needs-review` with `skipped (--no-quiz)`).
 
 ## Step 5: Context Sync & Zero Post-Snapshot Patch Rule
 

@@ -49,9 +49,14 @@ Ask the student if they have any questions about the architecture, diagram, or t
 
 **Completion criterion:** Parent item and all atomic tickets are persisted in the tracker with dependencies, 1–3 file boundaries, verbatim visual asset tags, UI primitive patterns, demo lines, and zero leftover temporary `--body-file` artifacts.
 
-## Step 5: Fresh-Chat Build Checklist
+## Step 5: Layer-Chained Build Checklist
 
-1. Print a numbered build checklist of the created tickets in dependency order and instruct the student to open a **fresh chat** for each ticket and run `/build-ticket <first-ticket-target>`.
-2. Whenever GitHub Issues is the active tracker, include a crisp 1-line note explaining that the **Parent Tracking Issue** takes the first issue number (for example, `#1`), which is why the first buildable ticket (`V1-T1`) starts at the next number (for example, `#2`).
+1. Group the created tickets in dependency order into smart **Layer-Chained Chat Batches** (2–3 directly connected tickets in the same architectural layer, max ~5 authored files per chat — e.g., Models+Types, Hooks+Actions, UI Card+Board) instead of forcing a brand-new chat for every ticket. Number every ticket in build order and instruct the student to run `/build-ticket <first-ticket-target>`.
+2. Explicitly mark where to start a **FRESH chat**:
+   - When crossing into a heavy new layer (e.g., Backend → Visual UI)
+   - After 2–3 chained tickets in the same chat
+   - After any debugging detour
+   - **Always before `/ship-version <N>`**
+3. Whenever GitHub Issues is the active tracker, include a crisp 1-line note explaining that the **Parent Tracking Issue** takes the first issue number (for example, `#1`), which is why the first buildable ticket (`V1-T1`) starts at the next number (for example, `#2`).
 
-**Completion criterion:** Numbered fresh-chat `/build-ticket` checklist (plus the GitHub parent issue-number note when applicable) is shown to the student.
+**Completion criterion:** Numbered Layer-Chained `/build-ticket` checklist with explicit fresh-chat boundaries (plus the GitHub parent issue-number note when applicable) is shown to the student.

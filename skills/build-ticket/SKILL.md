@@ -1,22 +1,24 @@
 ---
 name: build-ticket
 description: "Implement one atomic classroom ticket end-to-end with visual gating, 3-stage mentoring, verification, and mastery check."
-argument-hint: "<ticket-id-or-path> [--fast]"
+argument-hint: "<ticket-id-or-path> [--fast] [--no-quiz]"
 disable-model-invocation: true
 ---
 
 # Build Ticket
 
-Implement exactly one ticket in a fresh chat using the shared tracker and mentor protocols.
+Implement one ticket using the shared tracker and mentor protocols (in a fresh chat or as part of a 2–3 ticket same-layer chain).
 
 ## Step 1: Precondition, Exact Fetch & Blocker Guard
 
 1. Verify `docs/agents/tracker.md` exists on disk. If missing, stop and tell the student to run `/init-guidebook` first.
 2. Read `docs/agents/tracker.md` and `docs/agents/mentor-protocol.md`.
 3. Fetch the exact target ticket using `docs/agents/tracker.md`, state its exact ticket ID and title (stop and ask if ambiguous), and verify every blocking ticket is closed/`done` before coding.
-4. **Env Pre-Flight Check (Zero Secret Access):** Never read, open, or inspect `.env.local` (or print key lengths from it). If the ticket depends on runtime or build environment variables listed in `.env.example` (non-secret placeholders only), list those key names and ask the **student** to confirm they have populated them in `.env.local` locally. If any key is missing or `.env.local` is not created yet, pause cleanly and guide the student through `/setup-env` first (never ask them to paste secrets into chat).
+4. **Silent Automatic Env Pre-Flight (Zero Secret Exposure):** Run this check **ONLY** on tickets that actually execute runtime, database, auth, or `npm run build` commands (skip completely on pure type/model/config tickets that do not load env vars). When required, check programmatically whether required key names from `.env.example` are present and non-empty in `.env.local` — never read, print, or log secret values or line lengths (keep commands PowerShell 5.1-safe, one command per line, outputting only `SET` or `MISSING` status per key name; never add arbitrary file-import credential flows).
+   - **All required keys `SET`:** Print one quiet line (`Env Pre-Flight: All required keys SET ✅`) and **do NOT pause** to ask the user to confirm `.env.local`.
+   - **Any required key `MISSING` (or `.env.local` absent):** Pause cleanly and route the student to `/setup-env` first (never ask them to paste secrets into chat).
 
-**Completion criterion:** Exact ticket ID/title is confirmed, zero open blockers remain, and the student confirms any required `.env.example` keys are set in `.env.local` (never read by the agent).
+**Completion criterion:** Exact ticket ID/title is confirmed, zero open blockers remain, and any ticket needing env vars either passes the silent key-presence check (`SET ✅`) or pauses cleanly to route to `/setup-env` (zero secret values exposed).
 
 ## Step 2: Visual Gate
 
@@ -57,17 +59,25 @@ Mandatory before writing any code (unless `--fast` is explicitly passed). Teach 
 
 Deliver Stage 3 of `docs/agents/mentor-protocol.md`:
 1. Trace the finished feature end-to-end (step-by-step what happens when the user or server runs it, with What Just Changed and a 5–15 line Key Logic Spotlight).
-2. Provide clear numbered hands-on verification steps matching the ticket's Demo line so the student observes the real behavior themselves. Put terminal commands on **separate lines** (never chain with `&&` or `;` in PowerShell so failures never scroll off-screen). Wait for the student to confirm the manual check passes (recommend `/debug-coach` if an error occurs).
+2. **Pure internal/config/model/helper tickets:** If the ticket has **no live browser, DB, API, or CLI demo yet** AND Step 5's automated `npm run typecheck` and `npm run lint` already exited `0`, do **NOT** ask the student to manually re-run `npm run typecheck` and `npm run lint` in their terminal. Proceed straight from the Stage 3 Walkthrough + Key Logic Spotlight to Step 7 (Active-Recall Mastery Check & Closeout).
+3. **Tickets with user-observable behavior (UI, DB, external dashboard, or CLI script):** Provide beginner-proof Hands-On Verification using this 3-part format, then wait for the student to confirm it passed (recommend `/debug-coach` if an error occurs):
+   - **Starting Preconditions First:** State any required starting state up front (e.g., *"If you are already signed in, click your top-right Avatar -> Log Out first before visiting `/sign-up`"*).
+   - **Exact Click-by-Click Paths:** Never use vague phrasing (e.g., *"check boards in MongoDB"*). Give exact navigation clicks (e.g., *"`cloud.mongodb.com` -> your Cluster -> `Browse Collections` -> open your database (`next-offer` or `test`) -> click `user`, `boards`, and `columns`"*). Put any terminal commands on **separate lines** (PowerShell 5.1-safe; never chain with `&&` or `;`).
+   - **Pre-Answer Normal Quirks & What NOT to Expect Yet:** Explicitly mention benign details beginners often worry about (e.g., `emailVerified: false` is normal when email verification is off, or *"You will not see the new UI screen yet until Ticket #<N>"*).
 
-**Completion criterion:** End-to-end trace is delivered and the student confirms their hands-on verification passed.
+**Completion criterion:** End-to-end trace and Key Logic Spotlight are delivered, and either the student confirms the 3-part Hands-On Verification passed or the ticket has no observable behavior yet with automated `lint`/`typecheck` already passing (`0`).
 
 ## Step 7: Active-Recall Mastery Check & Closeout
 
-1. Load `references/mastery-check.md` and ask **1–2 concise, open-ended active-recall questions** (no passive Yes/No prompts), asking the student to explain *in their own words* why a key piece works or what would break if it were removed. Immediately after the questions, **always** print this loud footer so the student never closes the chat early:
+1. **Default (active-recall check ON):** Load `references/mastery-check.md` and ask **1–2 concise, open-ended active-recall questions** (no passive Yes/No prompts), asking the student to explain *in their own words* why a key piece works or what would break if it were removed. Immediately after the questions, **always** print this loud footer so the student never closes the chat early:
    > ⏳ **STATUS: Ticket #<id> is STILL OPEN** — reply with your answers to finish closeout (or reply `REVIEW LATER` to log as `needs-review` for `/ship-version` and close now).
+   - **`--no-quiz` override (explicit author/speed-test flag only):** If `--no-quiz` was explicitly passed, skip asking Mastery Check questions, log `needs-review` with note `skipped (--no-quiz)` in `docs/context/learning-log.md`, and proceed directly to steps 3–4 without pausing for a reply. (Never skip by default.)
 2. Give warm corrective feedback on any partial gap (or pause with the 3 recovery pathways in `docs/agents/mentor-protocol.md` if the student is stuck).
 3. Log the result (`mastered` or `needs-review`) in `docs/context/learning-log.md`, update `docs/context/progress-tracker.md`, and explicitly close the ticket per `docs/agents/tracker.md`.
-4. **Only after** the GitHub/tracker closeout succeeds, print this exact closing banner:
-   > ✅ **TICKET `#<id>` CLOSED — Open a FRESH chat and run `/build-ticket <next>`**
+4. **Only after** the GitHub/tracker closeout succeeds, inspect the next unblocked ticket `#<next>` (or `/ship-version <N>` if none remain) and print the matching closing banner:
+   - **Same-chat chain** — **only** when `#<next>` is in the **same architectural layer**, directly builds on files/PNGs already loaded in this chat, fewer than 3 tickets have been chained in this chat, and zero debugging loops occurred (`<k>` = total tickets closed in this chat, e.g., `1` or `2`):
+     > ✅ **TICKET `#<id>` CLOSED — Same context! Stay in THIS chat and run `/build-ticket <next>` (chained `<k>/3`)**
+   - **Fresh chat** — when crossing a layer boundary, when the 3-ticket chain cap is reached, after any debugging detour, or when the next step is `/ship-version <N>`:
+     > ✅ **TICKET `#<id>` CLOSED — Open a FRESH chat and run `/build-ticket <next>`** *(or `/ship-version <N>`)*
 
-**Completion criterion:** Active-recall check is completed (with the loud `STILL OPEN` footer shown while waiting), `learning-log.md` and `progress-tracker.md` are updated, the ticket is closed in the tracker, and the `TICKET #<id> CLOSED` banner is printed.
+**Completion criterion:** Active-recall check is completed (with the loud `STILL OPEN` footer shown while waiting) or explicitly bypassed via `--no-quiz` (logged as `needs-review` with `skipped (--no-quiz)`), `learning-log.md` and `progress-tracker.md` are updated, the ticket is closed in the tracker, and the matching same-chat or fresh-chat `TICKET #<id> CLOSED` banner is printed.

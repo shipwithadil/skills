@@ -33,13 +33,17 @@ With `--fast`, print a compact 4-part summary covering those items and proceed i
 ### Stage 3: Post-Code Walkthrough & Hands-On Verification
 Present after automated verification passes:
 1. **End-to-End Trace & Key Logic:** Summarize what changed per file, spotlight 5–15 lines of core logic explaining why it works, and trace the finished feature step-by-step from user or server trigger to output/storage.
-2. **Hands-On Verification:** Provide clear numbered steps matching the ticket's Demo line so the student observes the real behavior themselves. Wait for confirmation that the check passes (recommend `/debug-coach` if an error occurs).
+2. **Skip Redundant Manual Checks on Internal Tickets:** For pure internal/config/model/helper tickets with **no live browser, DB, API, or CLI demo yet** where Stage 2's automated `npm run typecheck` and `npm run lint` already exited `0`, do **NOT** ask the student to manually re-run them in their terminal — proceed straight to Section 3 (Active-Recall Mastery Check & Closeout).
+3. **Beginner-Proof Hands-On Verification (Observable Behavior Only):** Whenever a ticket has user-observable behavior (browser UI, database records, external dashboard, or CLI script), use this 3-part format and wait for confirmation that it passes (recommend `/debug-coach` if an error occurs):
+   - **Starting Preconditions First:** State any required starting state up front (e.g., *"If you are already signed in, click your top-right Avatar -> Log Out first before visiting `/sign-up`"*).
+   - **Exact Click-by-Click Paths:** Never use vague phrasing (e.g., *"check boards in MongoDB"*). Give exact navigation clicks (e.g., *"`cloud.mongodb.com` -> your Cluster -> `Browse Collections` -> open your database (`next-offer` or `test`) -> click `user`, `boards`, and `columns`"*). Put terminal commands on **separate lines** (PowerShell 5.1-safe; never chain with `&&` or `;`).
+   - **Pre-Answer Normal Quirks & What NOT to Expect Yet:** Explicitly mention benign details beginners often worry about (e.g., `emailVerified: false` is normal when email verification is off, or *"You will not see the new UI screen yet until Ticket #<N>"*).
 
 ---
 
 ## 3. Active-Recall Mastery Check (No Passive Yes/No Gate)
 
-Run only **after** the student confirms their hands-on verification passed:
+Run only **after** the student confirms their hands-on verification passed (or immediately after the Stage 3 walkthrough for pure internal tickets whose automated `lint`/`typecheck` already exited `0`). The full check stays 100% default; skip only when `--no-quiz` is explicitly passed (record `needs-review` with note `skipped (--no-quiz)`).
 
 1. **Ask 1–2 Open-Ended Active-Recall Questions:** Skip passive Yes/No prompts. Ask the student to explain *in their own words* why a key piece works, how data flows across edits, or what would break if a guard or step were removed.
 2. **Give Warm Corrective Feedback:** Wait for their reply, affirm what they got right, and gently clarify any partial gap.
@@ -48,7 +52,11 @@ Run only **after** the student confirms their hands-on verification passed:
    - **Option 2 — Line-by-Line Walkthrough:** Run `/code-walkthrough <file>` for a read-only study tour of the confusing file.
    - **Option 3 — Focus on One Piece Right Now:** Point to the exact line, term, or step that feels blurry and unpack just that part together.
    Once resolved, re-ask 1 quick check or note the concept as `needs-review`.
-4. **Log & Close:** Record the row (`mastered` if accurate, or `needs-review` if a concept should be revisited during `/ship-version`) in `docs/context/learning-log.md`, update `docs/context/progress-tracker.md`, and close the ticket via `docs/agents/tracker.md`.
+4. **Log, Close & Layer-Chained Handoff:** Record the row (`mastered` if accurate, or `needs-review` if a concept should be revisited during `/ship-version`) in `docs/context/learning-log.md`, update `docs/context/progress-tracker.md`, and close the ticket via `docs/agents/tracker.md`. After closeout succeeds, inspect the next unblocked ticket `#<next>`:
+   - **Same-chat chain** (same architectural layer, directly builds on files/PNGs already loaded in this chat, fewer than 3 tickets chained so far, and zero debugging loops):
+     `✅ TICKET #<id> CLOSED — Same context! Stay in THIS chat and run /build-ticket <next> (chained <k>/3)`
+   - **Fresh chat** (layer boundary, 3-ticket chain cap reached, debugging detour occurred, or next step is `/ship-version <N>`):
+     `✅ TICKET #<id> CLOSED — Open a FRESH chat and run /build-ticket <next>` (or `/ship-version <N>`).
 
 ---
 

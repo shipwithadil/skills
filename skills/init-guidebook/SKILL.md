@@ -30,10 +30,11 @@ Wait for the student to confirm their tracker choice (and confirm explicitly bef
 ## Step 3: Scaffold Directories, Tracker & Mentor Protocol
 
 1. Create `docs/agents/`, `docs/context/`, `docs/designs/`, `docs/maps/`, and `docs/state/`.
-2. Load the chosen tracker specification (`references/tracker-github.md` or `references/tracker-local.md`) and write `docs/agents/tracker.md` populated with this repo's verified details (such as `<github-owner>/<repo-name>` for GitHub, or `docs/tickets/` for Local Markdown).
-3. Read `references/mentor-protocol.md` and copy its shared rules into `docs/agents/mentor-protocol.md` (if `docs/agents/mentor-protocol.md` already exists, review and preserve any student customizations).
+2. Check `.gitignore` (creating it if absent) and append any missing local skill install entries — `.agents/`, `.claude/`, `agent/`, and `skills-lock.json` — so local skill installs and updates never dirty `git status` across versions.
+3. Load the chosen tracker specification (`references/tracker-github.md` or `references/tracker-local.md`) and write `docs/agents/tracker.md` populated with this repo's verified details (such as `<github-owner>/<repo-name>` for GitHub, or `docs/tickets/` for Local Markdown).
+4. Read `references/mentor-protocol.md` and copy its shared rules into `docs/agents/mentor-protocol.md` (if `docs/agents/mentor-protocol.md` already exists, review and preserve any student customizations).
 
-**Completion criterion:** `docs/agents/tracker.md`, `docs/agents/mentor-protocol.md`, and all four `docs/` working directories exist on disk.
+**Completion criterion:** `docs/agents/tracker.md`, `docs/agents/mentor-protocol.md`, and all `docs/` working directories exist on disk, and `.gitignore` contains `.agents/`, `.claude/`, `agent/`, and `skills-lock.json`.
 
 ## Step 4: Reconcile 6-File `docs/context/` Against Disk Truth
 
